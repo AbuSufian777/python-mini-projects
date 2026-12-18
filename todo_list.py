@@ -1,0 +1,33 @@
+# simple to-do list, tasks stay in a list while program runs
+
+tasks = []
+
+while True:
+    print("\n1. Add task")
+    print("2. Show tasks")
+    print("3. Remove task")
+    print("4. Exit")
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        task = input("Enter task: ")
+        tasks.append(task)
+        print("Task added")
+    elif choice == "2":
+        if len(tasks) == 0:
+            print("No tasks yet")
+        else:
+            for i in range(len(tasks)):
+                print(i + 1, ".", tasks[i])
+    elif choice == "3":
+        num = int(input("Enter task number to remove: "))
+        if 1 <= num <= len(tasks):
+            removed = tasks.pop(num - 1)
+            print("Removed:", removed)
+        else:
+            print("Wrong number")
+    elif choice == "4":
+        print("Bye!")
+        break
+    else:
+        print("Please choose 1 to 4")
