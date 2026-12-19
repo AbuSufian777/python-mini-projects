@@ -13,6 +13,12 @@ Small, beginner-friendly Python projects I built while learning Python as a CSE 
 | `bmi_calculator.py` | Calculates BMI from weight and height and shows the category |
 | `todo_list.py` | Simple menu based to-do list to add, show and remove tasks |
 | `word_counter.py` | Counts words and characters in a sentence |
+| `password_generator.py` | Generates a random password |
+| `expense_tracker.py` | Tracks daily expenses |
+| `word_frequency_counter.py` | Counts how often each word appears |
+| `caesar_cipher.py` | Encrypts and decrypts text with a Caesar shift |
+| `rock_paper_scissors.py` | Rock, paper, scissors game against the computer |
+| `temperature_converter.py` | Converts between Celsius, Fahrenheit and Kelvin |
 
 ## How to run
 
