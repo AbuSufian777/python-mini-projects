@@ -1,6 +1,6 @@
 # Python Mini Projects
 
-Small, beginner-friendly Python projects I built while learning Python as a CSE student at United International University (UIU). Each project is simple, clean and easy to understand.
+Small, beginner-friendly Python projects I built while learning Python as a CSE student and Open Learner. Each project is simple, clean and easy to understand.
 
 ## Projects
 
@@ -30,4 +30,4 @@ python calculator.py
 
 ## Author
 
-Abu Sufian — CSE Student, United International University
+Abu Sufian — CSE Student | Open Learner
