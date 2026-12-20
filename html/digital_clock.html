@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Clock</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 80px; }
+        #clock { font-size: 60px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>My Digital Clock</h2>
+    <div id="clock">00:00:00</div>
+
+    <script>
+        // update the clock every second
+        function showTime() {
+            let now = new Date();
+            let h = String(now.getHours()).padStart(2, '0');
+            let m = String(now.getMinutes()).padStart(2, '0');
+            let s = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('clock').innerText = h + ':' + m + ':' + s;
+        }
+        setInterval(showTime, 1000);
+        showTime();
+    </script>
+</body>
+</html>

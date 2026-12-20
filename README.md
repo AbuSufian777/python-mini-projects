@@ -19,6 +19,9 @@ Small, beginner-friendly Python projects I built while learning Python as a CSE 
 | `caesar_cipher.py` | Encrypts and decrypts text with a Caesar shift |
 | `rock_paper_scissors.py` | Rock, paper, scissors game against the computer |
 | `temperature_converter.py` | Converts between Celsius, Fahrenheit and Kelvin |
+| `currency_converter.py` | Converts BDT to USD, EUR, GBP or INR |
+| `morse_code_translator.py` | Converts text to morse code |
+| `html/digital_clock.html` | Simple digital clock web page with JavaScript |
 
 ## How to run
 
