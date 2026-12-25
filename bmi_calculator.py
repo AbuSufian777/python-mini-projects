@@ -1,16 +1,39 @@
-# BMI calculator - takes weight and height and shows the result
+import math
 
-weight = float(input("Enter your weight in kg: "))
-height = float(input("Enter your height in metre: "))
 
-bmi = weight / (height * height)
-print("Your BMI is:", round(bmi, 2))
+def calculate_bmi(weight, height):
+    if not math.isfinite(weight) or not math.isfinite(height):
+        raise ValueError("Weight and height must be numbers.")
+    if weight <= 0 or height <= 0:
+        raise ValueError("Weight and height must be greater than zero.")
+    return weight / (height * height)
 
-if bmi < 18.5:
-    print("You are underweight")
-elif bmi < 25:
-    print("Your weight is normal")
-elif bmi < 30:
-    print("You are overweight")
-else:
-    print("You are obese")
+
+def bmi_category(bmi):
+    if bmi < 18.5:
+        return "underweight"
+    if bmi < 25:
+        return "normal"
+    if bmi < 30:
+        return "overweight"
+    return "obese"
+
+
+def main():
+    try:
+        weight = float(input("Enter your weight in kg: "))
+        height = float(input("Enter your height in metre: "))
+        bmi = calculate_bmi(weight, height)
+    except ValueError as error:
+        print("Error:", error)
+        return
+    print("Your BMI is:", round(bmi, 2))
+    category = bmi_category(bmi)
+    if category == "normal":
+        print("Your weight is normal")
+    else:
+        print("You are", category)
+
+
+if __name__ == "__main__":
+    main()
