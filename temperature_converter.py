@@ -1,4 +1,5 @@
-# Convert temperatures between Celsius, Fahrenheit and Kelvin
+import math
+
 
 def convert(value, source, target):
     # First change everything into Celsius
@@ -32,9 +33,12 @@ def main():
         print("Temperature must be a number.")
         return
 
-    # Nothing can be colder than absolute zero
-    if source == "k" and value < 0:
-        print("Kelvin temperature cannot be negative.")
+    if not math.isfinite(value):
+        print("Temperature must be a finite number.")
+        return
+    lowest = {"c": -273.15, "f": -459.67, "k": 0}
+    if value < lowest[source]:
+        print("Temperature cannot be below absolute zero.")
         return
 
     result = convert(value, source, target)
