@@ -1,14 +1,14 @@
-# Caesar cipher: shift each letter forward or backward in the alphabet
-
 def shift_text(text, shift):
     result = ""
     for char in text:
-        if char.isalpha():
-            # Keep upper and lower case letters separate
-            start = ord('A') if char.isupper() else ord('a')
+        if "A" <= char <= "Z":
+            start = ord("A")
+            result += chr((ord(char) - start + shift) % 26 + start)
+        elif "a" <= char <= "z":
+            start = ord("a")
             result += chr((ord(char) - start + shift) % 26 + start)
         else:
-            result += char  # spaces and punctuation stay the same
+            result += char
     return result
 
 
@@ -34,7 +34,7 @@ def main():
         return
 
     if choice == "d":
-        shift = -shift  # decrypting is just shifting the other way
+        shift = -shift
 
     print("Result:", shift_text(text, shift))
 
