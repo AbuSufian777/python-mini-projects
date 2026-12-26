@@ -1,18 +1,39 @@
-# simple currency converter
-# rates are approximate, just for practice
+import math
 
-rates = {
-    "USD": 122.0,   # 1 USD = 122 BDT approx
+
+RATES = {
+    "USD": 122.0,
     "EUR": 132.0,
     "GBP": 155.0,
     "INR": 1.45,
 }
 
-amount = float(input("Enter amount in BDT: "))
-currency = input("Convert to (USD/EUR/GBP/INR): ").upper()
 
-if currency in rates:
-    result = amount / rates[currency]
-    print(amount, "BDT =", round(result, 2), currency)
-else:
-    print("Sorry, that currency is not in my list")
+def convert_from_bdt(amount, currency):
+    if isinstance(amount, bool) or not isinstance(amount, (int, float)):
+        raise ValueError("Amount must be a number.")
+    if not math.isfinite(amount) or amount < 0:
+        raise ValueError("Amount cannot be negative.")
+    code = currency.strip().upper()
+    if code not in RATES:
+        raise ValueError("Sorry, that currency is not in my list")
+    return round(amount / RATES[code], 2)
+
+
+def main():
+    try:
+        amount = float(input("Enter amount in BDT: "))
+    except ValueError:
+        print("Amount must be a number.")
+        return
+    currency = input("Convert to (USD/EUR/GBP/INR): ")
+    try:
+        result = convert_from_bdt(amount, currency)
+    except ValueError as error:
+        print(error)
+        return
+    print(amount, "BDT =", result, currency.strip().upper())
+
+
+if __name__ == "__main__":
+    main()
