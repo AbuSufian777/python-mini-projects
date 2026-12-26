@@ -1,9 +1,17 @@
-# Rock, paper, scissors game against the computer, first to win 3 rounds
 import random
 
 CHOICES = ["rock", "paper", "scissors"]
-# Each key beats the value next to it
 BEATS = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
+
+
+def round_winner(player, computer):
+    if player not in CHOICES or computer not in CHOICES:
+        raise ValueError("Choice must be rock, paper or scissors.")
+    if player == computer:
+        return "tie"
+    if BEATS[player] == computer:
+        return "player"
+    return "computer"
 
 
 def play():
@@ -19,9 +27,10 @@ def play():
         computer = random.choice(CHOICES)
         print(f"Computer chose {computer}.")
 
-        if player == computer:
+        winner = round_winner(player, computer)
+        if winner == "tie":
             print("It is a tie.")
-        elif BEATS[player] == computer:
+        elif winner == "player":
             print("You win this round!")
             player_score += 1
         else:
