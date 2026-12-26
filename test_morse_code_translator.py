@@ -1,0 +1,23 @@
+import unittest
+
+from morse_code_translator import text_to_morse
+
+
+class TextToMorseTest(unittest.TestCase):
+    def test_words(self):
+        self.assertEqual(text_to_morse("SOS help"), "... --- ... / .... . .-.. .--.")
+
+    def test_digits_and_punctuation(self):
+        self.assertEqual(text_to_morse("Room 101!"), ".-. --- --- -- / .---- ----- .---- -.-.--")
+
+    def test_unsupported_character(self):
+        with self.assertRaises(ValueError):
+            text_to_morse("hello ~")
+
+    def test_empty_text(self):
+        with self.assertRaises(ValueError):
+            text_to_morse("   ")
+
+
+if __name__ == "__main__":
+    unittest.main()
