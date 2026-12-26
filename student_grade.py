@@ -1,8 +1,9 @@
-# Student Grade Checker
-# Reads marks (out of 100) and prints the letter grade.
+import math
 
 
 def get_grade(marks):
+    if not math.isfinite(marks) or marks < 0 or marks > 100:
+        raise ValueError("Marks must be between 0 and 100.")
     if marks >= 80:
         return "A+"
     elif marks >= 70:
@@ -19,13 +20,12 @@ def get_grade(marks):
 
 def main():
     print("=== Student Grade Checker ===")
-    marks = float(input("Enter your marks (0-100): "))
-
-    if marks < 0 or marks > 100:
+    try:
+        marks = float(input("Enter your marks (0-100): "))
+        grade = get_grade(marks)
+    except ValueError:
         print("Invalid marks. Please enter a value between 0 and 100.")
         return
-
-    grade = get_grade(marks)
     print(f"Marks: {marks}")
     print(f"Grade: {grade}")
 
