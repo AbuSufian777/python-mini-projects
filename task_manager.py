@@ -53,6 +53,8 @@ class TaskManager:
         return dict(task)
 
     def _find_task(self, task_id):
+        if isinstance(task_id, bool) or not isinstance(task_id, int):
+            raise ValueError("task not found: " + str(task_id))
         for task in self.tasks:
             if task["id"] == task_id:
                 return task

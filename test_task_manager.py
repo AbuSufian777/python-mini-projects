@@ -53,6 +53,15 @@ class TestTaskManager(unittest.TestCase):
         with self.assertRaises(ValueError):
             manager.remove_task(999)
 
+    def test_bool_and_float_ids_do_not_match_first_task(self):
+        manager = TaskManager()
+        manager.add_task("Revise math")
+        with self.assertRaises(ValueError):
+            manager.complete_task(True)
+        with self.assertRaises(ValueError):
+            manager.remove_task(1.0)
+        self.assertFalse(manager.list_tasks()[0]["done"])
+
     def test_list_returns_copy(self):
         manager = TaskManager()
         manager.add_task("Revise math", "high")
