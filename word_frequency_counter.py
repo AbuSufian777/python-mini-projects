@@ -5,7 +5,7 @@ appear most often. Punctuation is ignored and common stop
 words like 'the' and 'and' can be skipped.
 """
 
-import re
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -17,8 +17,19 @@ STOP_WORDS = {
 
 
 def count_words(text, skip_stop_words=True):
-    # Find sequences of letters/apostrophes, e.g. don't -> don't
-    words = re.findall(r"[a-z]+(?:'[a-z]+)?", text.lower())
+    words = []
+    current = ""
+    for char in text.lower():
+        if char.isalpha() or (current and unicodedata.category(char).startswith("M")):
+            current = current + char
+        elif char == "'" and current:
+            current = current + char
+        else:
+            if current.strip("'"):
+                words.append(current.strip("'"))
+            current = ""
+    if current.strip("'"):
+        words.append(current.strip("'"))
     if skip_stop_words:
         words = [word for word in words if word not in STOP_WORDS]
     return Counter(words)
