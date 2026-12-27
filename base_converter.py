@@ -3,20 +3,25 @@ supported_bases = [2, 8, 10, 16]
 
 
 def check_base(base):
-    if base not in supported_bases:
+    if isinstance(base, bool) or not isinstance(base, int) or base not in supported_bases:
         raise ValueError("Base must be 2, 8, 10 or 16")
 
 
-def clean_value(value):
+def clean_value(value, base):
     text = str(value).strip().upper()
-    if text.startswith("0B") or text.startswith("0O") or text.startswith("0X"):
+    sign = ""
+    if text.startswith("-"):
+        sign = "-"
+        text = text[1:]
+    prefixes = {2: "0B", 8: "0O", 16: "0X"}
+    if base in prefixes and text.startswith(prefixes[base]):
         text = text[2:]
-    return text
+    return sign + text
 
 
 def is_valid(value, base):
     check_base(base)
-    text = clean_value(value)
+    text = clean_value(value, base)
     if text == "":
         return False
     start = 0
@@ -33,7 +38,7 @@ def is_valid(value, base):
 
 def base_to_decimal(value, base):
     check_base(base)
-    text = clean_value(value)
+    text = clean_value(value, base)
     if not is_valid(text, base):
         raise ValueError("Invalid number for base " + str(base))
     negative = False
@@ -53,7 +58,7 @@ def base_to_decimal(value, base):
 
 def decimal_to_base(number, base):
     check_base(base)
-    if not isinstance(number, int):
+    if isinstance(number, bool) or not isinstance(number, int):
         raise ValueError("Number must be an integer")
     if number == 0:
         return "0"

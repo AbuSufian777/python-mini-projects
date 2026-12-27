@@ -42,6 +42,17 @@ def test_validation():
         assert False
     except ValueError:
         pass
+    assert is_valid("0x10", 10) is False
+    assert base_to_decimal("-0xFF", 16) == -255
+    for bad_call in (
+        lambda: convert_number("10", 2.0, 10),
+        lambda: decimal_to_base(True, 2),
+    ):
+        try:
+            bad_call()
+            assert False
+        except ValueError:
+            pass
 
 
 if __name__ == "__main__":
