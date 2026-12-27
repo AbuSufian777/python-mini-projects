@@ -7,12 +7,15 @@ while True:
     print("2. Show tasks")
     print("3. Remove task")
     print("4. Exit")
-    choice = input("Choose an option: ")
+    choice = input("Choose an option: ").strip()
 
     if choice == "1":
-        task = input("Enter task: ")
-        tasks.append(task)
-        print("Task added")
+        task = input("Enter task: ").strip()
+        if task == "":
+            print("Task cannot be empty")
+        else:
+            tasks.append(task)
+            print("Task added")
     elif choice == "2":
         if len(tasks) == 0:
             print("No tasks yet")
@@ -20,7 +23,10 @@ while True:
             for i in range(len(tasks)):
                 print(i + 1, ".", tasks[i])
     elif choice == "3":
-        num = int(input("Enter task number to remove: "))
+        try:
+            num = int(input("Enter task number to remove: "))
+        except ValueError:
+            num = 0
         if 1 <= num <= len(tasks):
             removed = tasks.pop(num - 1)
             print("Removed:", removed)
