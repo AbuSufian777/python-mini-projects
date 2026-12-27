@@ -47,6 +47,14 @@ class TestCgpaCalculator(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_cgpa([{"name": "Math", "credit": 3, "grade": None}])
 
+    def test_nan_grade_and_credit(self):
+        with self.assertRaises(ValueError):
+            grade_to_point(float("nan"))
+        with self.assertRaises(ValueError):
+            calculate_cgpa([{"name": "Math", "credit": float("nan"), "grade": "A"}])
+        with self.assertRaises(ValueError):
+            calculate_cgpa([{"name": "Math", "credit": float("inf"), "grade": "A"}])
+
     def test_empty_name(self):
         with self.assertRaises(ValueError):
             calculate_cgpa([{"name": "  ", "credit": 3, "grade": "A"}])

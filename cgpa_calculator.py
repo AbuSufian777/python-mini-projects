@@ -1,3 +1,6 @@
+import math
+
+
 GRADE_POINTS = {
     "A+": 4.0,
     "A": 4.0,
@@ -19,7 +22,7 @@ def grade_to_point(grade):
         raise ValueError("grade must be a letter grade or a number")
     if isinstance(grade, (int, float)):
         point = float(grade)
-        if point < 0.0 or point > 4.0:
+        if not math.isfinite(point) or point < 0.0 or point > 4.0:
             raise ValueError("grade point must be between 0.0 and 4.0")
         return point
 
@@ -48,7 +51,7 @@ def calculate_cgpa(courses):
             raise ValueError("course name cannot be empty")
         if not isinstance(credit, (int, float)) or isinstance(credit, bool):
             raise ValueError("credit must be a number for " + name)
-        if credit <= 0:
+        if not math.isfinite(credit) or credit <= 0:
             raise ValueError("credit must be greater than 0 for " + name)
         if grade is None:
             raise ValueError("grade is missing for " + name)
