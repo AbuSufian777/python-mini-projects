@@ -1,7 +1,3 @@
-# Number Guessing Game
-# The computer picks a random number between 1 and 100.
-# Keep guessing until you find it - hints will help you.
-
 import random
 
 
@@ -13,7 +9,14 @@ def main():
     print("I have picked a number between 1 and 100. Try to guess it!")
 
     while True:
-        guess = int(input("Enter your guess: "))
+        try:
+            guess = int(input("Enter your guess: "))
+        except ValueError:
+            print("Please enter a whole number between 1 and 100.")
+            continue
+        if guess < 1 or guess > 100:
+            print("Please enter a number between 1 and 100.")
+            continue
         attempts += 1
 
         if guess > secret_number:
