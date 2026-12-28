@@ -5,8 +5,17 @@ def is_valid_email(email):
     name, domain = email.split("@")
     if not name or "." not in domain:
         return False
+    if name.startswith(".") or name.endswith(".") or ".." in name:
+        return False
+    if not all(char.isalnum() or char in "._%+-" for char in name):
+        return False
     parts = domain.split(".")
-    return all(parts) and len(parts[-1]) >= 2
+    for part in parts:
+        if not part or part.startswith("-") or part.endswith("-"):
+            return False
+        if not all(char.isalnum() or char == "-" for char in part):
+            return False
+    return len(parts[-1]) >= 2 and parts[-1].isalpha()
 
 
 def test_is_valid_email():
@@ -15,6 +24,12 @@ def test_is_valid_email():
     assert not is_valid_email("studentexample.com")
     assert not is_valid_email("student@example")
     assert not is_valid_email("@example.com")
+    assert not is_valid_email(".student@example.com")
+    assert not is_valid_email("stu..dent@example.com")
+    assert not is_valid_email("student@-example.com")
+    assert not is_valid_email("student@example-.com")
+    assert not is_valid_email("student@exa_mple.com")
+    assert not is_valid_email("student@example.c0m")
 
 
 if __name__ == "__main__":
