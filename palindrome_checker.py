@@ -1,5 +1,7 @@
 def is_palindrome(text):
     cleaned = "".join(char.lower() for char in text if char.isalnum())
+    if not cleaned:
+        return False
     return cleaned == cleaned[::-1]
 
 
@@ -8,6 +10,8 @@ def test_is_palindrome():
     assert is_palindrome("Never odd or even")
     assert not is_palindrome("python")
     assert is_palindrome("121")
+    assert not is_palindrome("")
+    assert not is_palindrome("!!!")
 
 
 if __name__ == "__main__":
