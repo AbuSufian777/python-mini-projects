@@ -1,6 +1,4 @@
-# Password Strength Checker
-# Checks length, uppercase, lowercase, digit and special character,
-# then rates the password as Weak, Medium or Strong with reasons.
+import string
 
 
 def check_password(password):
@@ -31,7 +29,7 @@ def check_password(password):
     else:
         reasons.append("Missing a digit")
 
-    special_characters = '!@#$%^&*()-_=+[]{};:",.<>/?'
+    special_characters = string.punctuation
     if any(char in special_characters for char in password):
         score += 1
         reasons.append("Contains a special character")
