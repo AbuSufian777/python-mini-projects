@@ -1,4 +1,6 @@
 def is_prime(number):
+    if isinstance(number, bool) or not isinstance(number, int):
+        return False
     if number < 2:
         return False
     for divisor in range(2, int(number ** 0.5) + 1):
@@ -12,6 +14,9 @@ def test_is_prime():
     assert is_prime(17)
     assert not is_prime(1)
     assert not is_prime(18)
+    assert not is_prime(7.5)
+    assert not is_prime(True)
+    assert not is_prime("7")
 
 
 if __name__ == "__main__":
