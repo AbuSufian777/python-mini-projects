@@ -16,10 +16,7 @@ def check_numbers(numbers):
 
 def mean(numbers):
     values = check_numbers(numbers)
-    total = 0.0
-    for value in values:
-        total = total + value
-    return total / len(values)
+    return math.fsum(value / len(values) for value in values)
 
 
 def median(numbers):
@@ -28,7 +25,7 @@ def median(numbers):
     middle = len(values) // 2
     if len(values) % 2 == 1:
         return values[middle]
-    return (values[middle - 1] + values[middle]) / 2
+    return values[middle - 1] / 2 + values[middle] / 2
 
 
 def mode(numbers):

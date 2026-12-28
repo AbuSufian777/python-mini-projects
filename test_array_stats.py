@@ -15,6 +15,10 @@ class TestArrayStats(unittest.TestCase):
         self.assertEqual(mean([10, 20, 30]), 20.0)
         self.assertEqual(mean([5]), 5.0)
 
+    def test_mean_and_median_very_large_values(self):
+        self.assertEqual(mean([1e308, 1e308]), 1e308)
+        self.assertEqual(median([1e308, 1e308]), 1e308)
+
     def test_median_odd_and_even(self):
         self.assertEqual(median([30, 10, 20]), 20.0)
         self.assertEqual(median([10, 20, 30, 40]), 25.0)
