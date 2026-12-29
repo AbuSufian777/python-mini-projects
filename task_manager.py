@@ -29,7 +29,7 @@ class TaskManager:
         }
         self.tasks.append(task)
         self.next_id = self.next_id + 1
-        return task
+        return dict(task)
 
     def list_tasks(self, only_pending=False):
         tasks = self.tasks

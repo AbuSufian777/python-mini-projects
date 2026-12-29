@@ -62,6 +62,15 @@ class TestTaskManager(unittest.TestCase):
             manager.remove_task(1.0)
         self.assertFalse(manager.list_tasks()[0]["done"])
 
+    def test_add_returns_copy(self):
+        manager = TaskManager()
+        task = manager.add_task('Revise math', 'high')
+        task['title'] = 'Changed'
+        task['done'] = True
+        saved = manager.list_tasks()[0]
+        self.assertEqual(saved['title'], 'Revise math')
+        self.assertFalse(saved['done'])
+
     def test_list_returns_copy(self):
         manager = TaskManager()
         manager.add_task("Revise math", "high")
