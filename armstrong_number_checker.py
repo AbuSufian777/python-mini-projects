@@ -1,4 +1,6 @@
 def is_armstrong(number):
+    if isinstance(number, bool) or not isinstance(number, int):
+        raise ValueError("Number must be a whole number")
     if number < 0:
         return False
     digits = str(number)
@@ -13,6 +15,14 @@ def test_is_armstrong():
     assert is_armstrong(9)
     assert not is_armstrong(100)
     assert not is_armstrong(154)
+    assert not is_armstrong(-153)
+    for bad in (153.0, True, "153"):
+        try:
+            is_armstrong(bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("expected ValueError")
 
 
 if __name__ == "__main__":
