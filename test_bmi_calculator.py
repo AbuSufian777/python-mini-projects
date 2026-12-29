@@ -17,6 +17,15 @@ class BmiTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_bmi(70, 0)
 
+    def test_invalid_category_input(self):
+        for bad in (float('nan'), float('inf'), 0, -1, True, '22'):
+            with self.assertRaises(ValueError):
+                bmi_category(bad)
+
+    def test_bool_weight(self):
+        with self.assertRaises(ValueError):
+            calculate_bmi(True, 1.75)
+
     def test_negative_weight(self):
         with self.assertRaises(ValueError):
             calculate_bmi(-70, 1.75)

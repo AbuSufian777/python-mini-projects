@@ -2,6 +2,10 @@ import math
 
 
 def calculate_bmi(weight, height):
+    if isinstance(weight, bool) or isinstance(height, bool):
+        raise ValueError("Weight and height must be numbers.")
+    if not isinstance(weight, (int, float)) or not isinstance(height, (int, float)):
+        raise ValueError("Weight and height must be numbers.")
     if not math.isfinite(weight) or not math.isfinite(height):
         raise ValueError("Weight and height must be numbers.")
     if weight <= 0 or height <= 0:
@@ -10,6 +14,8 @@ def calculate_bmi(weight, height):
 
 
 def bmi_category(bmi):
+    if isinstance(bmi, bool) or not isinstance(bmi, (int, float)) or not math.isfinite(bmi) or bmi <= 0:
+        raise ValueError("BMI must be a positive number.")
     if bmi < 18.5:
         return "underweight"
     if bmi < 25:
