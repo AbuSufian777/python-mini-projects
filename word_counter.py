@@ -7,7 +7,7 @@ def count_text(text):
     clean_words = [word for word in clean_words if word]
     longest = max(clean_words, key=len) if clean_words else ""
     return {
-        "words": len(words),
+        "words": len(clean_words),
         "characters_with_spaces": len(text),
         "characters_without_spaces": len("".join(text.split())),
         "longest_word": longest,

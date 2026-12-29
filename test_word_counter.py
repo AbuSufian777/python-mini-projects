@@ -14,6 +14,10 @@ class CountTextTest(unittest.TestCase):
         self.assertEqual(result["words"], 4)
         self.assertEqual(result["characters_without_spaces"], 4)
 
+    def test_punctuation_only_is_not_a_word(self):
+        result = count_text('hello !!! world ...')
+        self.assertEqual(result['words'], 2)
+
     def test_empty_text(self):
         result = count_text("")
         self.assertEqual(result["words"], 0)
