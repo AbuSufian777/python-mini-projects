@@ -17,6 +17,8 @@ MORSE = {
 
 
 def text_to_morse(text):
+    if not isinstance(text, str):
+        raise ValueError("Text cannot be empty.")
     words = text.upper().split()
     if not words:
         raise ValueError("Text cannot be empty.")
@@ -29,6 +31,26 @@ def text_to_morse(text):
             codes.append(MORSE[char])
         morse_words.append(" ".join(codes))
     return " / ".join(morse_words)
+
+
+REVERSE_MORSE = {code: char for char, code in MORSE.items()}
+
+
+def morse_to_text(morse):
+    if not isinstance(morse, str) or not morse.strip():
+        raise ValueError("Morse code cannot be empty.")
+    words = []
+    for word in morse.strip().split("/"):
+        letters = []
+        for code in word.split():
+            if code not in REVERSE_MORSE:
+                raise ValueError(f"Unknown Morse code: {code}")
+            letters.append(REVERSE_MORSE[code])
+        if letters:
+            words.append("".join(letters))
+    if not words:
+        raise ValueError("Morse code cannot be empty.")
+    return " ".join(words)
 
 
 def main():

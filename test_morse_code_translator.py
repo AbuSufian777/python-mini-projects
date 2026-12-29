@@ -1,6 +1,6 @@
 import unittest
 
-from morse_code_translator import text_to_morse
+from morse_code_translator import morse_to_text, text_to_morse
 
 
 class TextToMorseTest(unittest.TestCase):
@@ -13,6 +13,13 @@ class TextToMorseTest(unittest.TestCase):
     def test_unsupported_character(self):
         with self.assertRaises(ValueError):
             text_to_morse("hello ~")
+
+    def test_decode_round_trip(self):
+        self.assertEqual(morse_to_text(text_to_morse('SOS help 101')), 'SOS HELP 101')
+
+    def test_decode_unknown_code(self):
+        with self.assertRaises(ValueError):
+            morse_to_text('... ..--..-- ...')
 
     def test_empty_text(self):
         with self.assertRaises(ValueError):
