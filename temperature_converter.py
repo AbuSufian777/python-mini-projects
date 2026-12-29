@@ -2,7 +2,15 @@ import math
 
 
 def convert(value, source, target):
-    # First change everything into Celsius
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        raise ValueError("Temperature must be a finite number.")
+    if not math.isfinite(value):
+        raise ValueError("Temperature must be a finite number.")
+    if source not in ("c", "f", "k") or target not in ("c", "f", "k"):
+        raise ValueError("Please use only c, f or k for the units.")
+    lowest = {"c": -273.15, "f": -459.67, "k": 0}
+    if value < lowest[source]:
+        raise ValueError("Temperature cannot be below absolute zero.")
     if source == "f":
         celsius = (value - 32) * 5 / 9
     elif source == "k":

@@ -13,6 +13,16 @@ class ConvertTest(unittest.TestCase):
     def test_celsius_to_kelvin(self):
         self.assertEqual(convert(0, "c", "k"), 273.15)
 
+    def test_below_absolute_zero(self):
+        with self.assertRaises(ValueError):
+            convert(-300, 'c', 'f')
+        with self.assertRaises(ValueError):
+            convert(-1, 'k', 'c')
+
+    def test_invalid_unit(self):
+        with self.assertRaises(ValueError):
+            convert(20, 'x', 'f')
+
     def test_kelvin_to_fahrenheit(self):
         self.assertAlmostEqual(convert(273.15, "k", "f"), 32)
 
