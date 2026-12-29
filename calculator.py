@@ -2,19 +2,27 @@ import math
 
 
 def calculate(num1, operator, num2):
+    if isinstance(num1, bool) or isinstance(num2, bool):
+        raise ValueError("Numbers must be finite.")
+    if not isinstance(num1, (int, float)) or not isinstance(num2, (int, float)):
+        raise ValueError("Numbers must be finite.")
     if not math.isfinite(num1) or not math.isfinite(num2):
         raise ValueError("Numbers must be finite.")
     if operator == "+":
-        return num1 + num2
-    if operator == "-":
-        return num1 - num2
-    if operator == "*":
-        return num1 * num2
-    if operator == "/":
+        result = num1 + num2
+    elif operator == "-":
+        result = num1 - num2
+    elif operator == "*":
+        result = num1 * num2
+    elif operator == "/":
         if num2 == 0:
             raise ValueError("Cannot divide by zero.")
-        return num1 / num2
-    raise ValueError("Invalid operator. Please use +, -, * or /.")
+        result = num1 / num2
+    else:
+        raise ValueError("Invalid operator. Please use +, -, * or /.")
+    if not math.isfinite(result):
+        raise ValueError("Result is too large.")
+    return result
 
 
 def main():

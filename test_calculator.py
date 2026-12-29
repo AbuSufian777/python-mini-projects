@@ -18,6 +18,12 @@ class CalculateTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate(6, "%", 3)
 
+    def test_result_too_large(self):
+        with self.assertRaises(ValueError):
+            calculate(1e308, '*', 10)
+        with self.assertRaises(ValueError):
+            calculate(1e308, '/', 1e-308)
+
     def test_not_a_number(self):
         with self.assertRaises(ValueError):
             calculate(float("nan"), "+", 3)
