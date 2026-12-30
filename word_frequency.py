@@ -33,6 +33,8 @@ def count_words(text, remove_stop_words=False):
 
 
 def top_words(text, limit=5, remove_stop_words=False):
+    if isinstance(limit, bool) or not isinstance(limit, int):
+        raise ValueError("Limit must be a positive whole number.")
     if limit <= 0:
         return []
     counts = count_words(text, remove_stop_words)
