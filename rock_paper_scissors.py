@@ -5,6 +5,10 @@ BEATS = {"rock": "scissors", "paper": "rock", "scissors": "paper"}
 
 
 def round_winner(player, computer):
+    if isinstance(player, str):
+        player = player.strip().lower()
+    if isinstance(computer, str):
+        computer = computer.strip().lower()
     if player not in CHOICES or computer not in CHOICES:
         raise ValueError("Choice must be rock, paper or scissors.")
     if player == computer:
