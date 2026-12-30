@@ -1,9 +1,13 @@
 def is_valid_email(email):
+    if not isinstance(email, str):
+        return False
     email = email.strip()
+    if len(email) > 254:
+        return False
     if email.count("@") != 1 or " " in email:
         return False
     name, domain = email.split("@")
-    if not name or "." not in domain:
+    if not name or len(name) > 64 or len(domain) > 253 or "." not in domain:
         return False
     if name.startswith(".") or name.endswith(".") or ".." in name:
         return False
@@ -30,6 +34,8 @@ def test_is_valid_email():
     assert not is_valid_email("student@example-.com")
     assert not is_valid_email("student@exa_mple.com")
     assert not is_valid_email("student@example.c0m")
+    assert not is_valid_email(None)
+    assert not is_valid_email("a" * 65 + "@example.com")
 
 
 if __name__ == "__main__":
