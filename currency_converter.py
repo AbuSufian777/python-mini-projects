@@ -14,6 +14,8 @@ def convert_from_bdt(amount, currency):
         raise ValueError("Amount must be a number.")
     if not math.isfinite(amount) or amount < 0:
         raise ValueError("Amount cannot be negative.")
+    if not isinstance(currency, str):
+        raise ValueError("Sorry, that currency is not in my list")
     code = currency.strip().upper()
     if code not in RATES:
         raise ValueError("Sorry, that currency is not in my list")
