@@ -36,6 +36,8 @@ def grade_to_point(grade):
 
 
 def calculate_cgpa(courses):
+    if not isinstance(courses, (list, tuple)):
+        raise ValueError("courses must be a list")
     if not courses:
         raise ValueError("at least one course is needed")
 
@@ -43,6 +45,8 @@ def calculate_cgpa(courses):
     total_point = 0.0
 
     for course in courses:
+        if not isinstance(course, dict):
+            raise ValueError("each course must be a dictionary")
         name = course.get("name", "")
         credit = course.get("credit")
         grade = course.get("grade")
