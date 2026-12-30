@@ -1,4 +1,8 @@
 def shift_text(text, shift):
+    if not isinstance(text, str):
+        raise ValueError("Text must be a string.")
+    if isinstance(shift, bool) or not isinstance(shift, int):
+        raise ValueError("Shift must be a whole number.")
     result = ""
     for char in text:
         if "A" <= char <= "Z":
