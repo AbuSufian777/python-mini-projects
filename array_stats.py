@@ -47,7 +47,10 @@ def mode(numbers):
 
 def value_range(numbers):
     values = check_numbers(numbers)
-    return max(values) - min(values)
+    result = max(values) - min(values)
+    if not math.isfinite(result):
+        raise ValueError("range is too large")
+    return result
 
 
 def second_largest(numbers):
