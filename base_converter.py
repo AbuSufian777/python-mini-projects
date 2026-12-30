@@ -10,8 +10,8 @@ def check_base(base):
 def clean_value(value, base):
     text = str(value).strip().upper()
     sign = ""
-    if text.startswith("-"):
-        sign = "-"
+    if text.startswith("-") or text.startswith("+"):
+        sign = "-" if text[0] == "-" else ""
         text = text[1:]
     prefixes = {2: "0B", 8: "0O", 16: "0X"}
     if base in prefixes and text.startswith(prefixes[base]):
