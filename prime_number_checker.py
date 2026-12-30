@@ -1,9 +1,12 @@
+import math
+
+
 def is_prime(number):
     if isinstance(number, bool) or not isinstance(number, int):
         return False
     if number < 2:
         return False
-    for divisor in range(2, int(number ** 0.5) + 1):
+    for divisor in range(2, math.isqrt(number) + 1):
         if number % divisor == 0:
             return False
     return True
@@ -17,6 +20,8 @@ def test_is_prime():
     assert not is_prime(7.5)
     assert not is_prime(True)
     assert not is_prime("7")
+    assert is_prime(1000003)
+    assert not is_prime(1000003 * 1000033)
 
 
 if __name__ == "__main__":
