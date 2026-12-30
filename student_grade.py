@@ -2,6 +2,8 @@ import math
 
 
 def get_grade(marks):
+    if isinstance(marks, bool) or not isinstance(marks, (int, float)):
+        raise ValueError("Marks must be between 0 and 100.")
     if not math.isfinite(marks) or marks < 0 or marks > 100:
         raise ValueError("Marks must be between 0 and 100.")
     if marks >= 80:
