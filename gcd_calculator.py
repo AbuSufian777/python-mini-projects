@@ -29,6 +29,13 @@ def test_find_gcd():
 
 if __name__ == "__main__":
     test_find_gcd()
-    first_number = int(input("Enter first number: "))
-    second_number = int(input("Enter second number: "))
-    print("GCD:", find_gcd(first_number, second_number))
+    try:
+        first_number = int(input("Enter first number: "))
+        second_number = int(input("Enter second number: "))
+    except ValueError:
+        print("Error: Numbers must be whole numbers")
+    else:
+        try:
+            print("GCD:", find_gcd(first_number, second_number))
+        except ValueError as error:
+            print("Error:", error)
