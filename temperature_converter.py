@@ -6,6 +6,10 @@ def convert(value, source, target):
         raise ValueError("Temperature must be a finite number.")
     if not math.isfinite(value):
         raise ValueError("Temperature must be a finite number.")
+    if isinstance(source, str):
+        source = source.strip().lower()
+    if isinstance(target, str):
+        target = target.strip().lower()
     if source not in ("c", "f", "k") or target not in ("c", "f", "k"):
         raise ValueError("Please use only c, f or k for the units.")
     lowest = {"c": -273.15, "f": -459.67, "k": 0}
@@ -20,10 +24,14 @@ def convert(value, source, target):
 
     # Then change Celsius into the target unit
     if target == "f":
-        return celsius * 9 / 5 + 32
-    if target == "k":
-        return celsius + 273.15
-    return celsius
+        result = celsius * 9 / 5 + 32
+    elif target == "k":
+        result = celsius + 273.15
+    else:
+        result = celsius
+    if not math.isfinite(result):
+        raise ValueError("Temperature is too large.")
+    return result
 
 
 def main():

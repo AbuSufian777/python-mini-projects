@@ -19,6 +19,13 @@ class ConvertTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             convert(-1, 'k', 'c')
 
+    def test_uppercase_units(self):
+        self.assertEqual(convert(100, " C ", "F"), 212)
+
+    def test_result_too_large(self):
+        with self.assertRaises(ValueError):
+            convert(1e308, 'c', 'f')
+
     def test_invalid_unit(self):
         with self.assertRaises(ValueError):
             convert(20, 'x', 'f')
