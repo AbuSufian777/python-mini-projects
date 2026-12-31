@@ -26,6 +26,10 @@ class BmiTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             calculate_bmi(True, 1.75)
 
+    def test_result_too_large(self):
+        with self.assertRaises(ValueError):
+            calculate_bmi(70, 1e-200)
+
     def test_negative_weight(self):
         with self.assertRaises(ValueError):
             calculate_bmi(-70, 1.75)

@@ -10,7 +10,13 @@ def calculate_bmi(weight, height):
         raise ValueError("Weight and height must be numbers.")
     if weight <= 0 or height <= 0:
         raise ValueError("Weight and height must be greater than zero.")
-    return weight / (height * height)
+    try:
+        result = weight / (height * height)
+    except ZeroDivisionError:
+        raise ValueError("BMI is too large.")
+    if not math.isfinite(result):
+        raise ValueError("BMI is too large.")
+    return result
 
 
 def bmi_category(bmi):
