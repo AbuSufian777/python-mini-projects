@@ -5,7 +5,11 @@ def is_armstrong(number):
         return False
     digits = str(number)
     power = len(digits)
-    total = sum(int(digit) ** power for digit in digits)
+    total = 0
+    for digit in digits:
+        total = total + int(digit) ** power
+        if total > number:
+            return False
     return total == number
 
 
@@ -27,7 +31,11 @@ def test_is_armstrong():
 
 if __name__ == "__main__":
     test_is_armstrong()
-    value = int(input("Enter a number: "))
+    try:
+        value = int(input("Enter a number: "))
+    except ValueError:
+        print("Error: Number must be a whole number")
+        raise SystemExit(1)
     if is_armstrong(value):
         print(value, "is an Armstrong number")
     else:
