@@ -17,6 +17,8 @@ STOP_WORDS = {
 
 
 def count_words(text, skip_stop_words=True):
+    if not isinstance(text, str):
+        raise ValueError("Text must be a string.")
     words = []
     current = ""
     for char in text.lower():
@@ -36,6 +38,8 @@ def count_words(text, skip_stop_words=True):
 
 
 def show_top_words(counter, limit=10):
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1:
+        raise ValueError("Limit must be a positive whole number.")
     if not counter:
         print("No words found.")
         return

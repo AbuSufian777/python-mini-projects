@@ -1,7 +1,7 @@
 import unittest
 from collections import Counter
 
-from word_frequency_counter import count_words
+from word_frequency_counter import count_words, show_top_words
 
 
 class TestWordFrequencyCounter(unittest.TestCase):
@@ -15,6 +15,14 @@ class TestWordFrequencyCounter(unittest.TestCase):
         self.assertEqual(result["বাংলা"], 2)
         self.assertEqual(result["ভালোবাসি"], 1)
         self.assertEqual(result["café"], 2)
+
+    def test_non_text_input(self):
+        with self.assertRaises(ValueError):
+            count_words(None)
+
+    def test_invalid_limit(self):
+        with self.assertRaises(ValueError):
+            show_top_words(Counter({'cat': 1}), limit=0)
 
     def test_stop_words_can_be_skipped(self):
         result = count_words("the cat and the dog")
