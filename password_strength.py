@@ -2,6 +2,8 @@ import string
 
 
 def check_password(password):
+    if not isinstance(password, str):
+        raise ValueError("Password must be text.")
     score = 0
     reasons = []
 

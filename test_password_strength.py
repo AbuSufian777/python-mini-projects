@@ -10,6 +10,10 @@ class TestPasswordStrength(unittest.TestCase):
             self.assertEqual(strength, "Strong", mark)
             self.assertIn("Contains a special character", reasons)
 
+    def test_non_text_password(self):
+        with self.assertRaises(ValueError):
+            check_password(None)
+
     def test_missing_special_character(self):
         strength, reasons = check_password("Abcdef12")
         self.assertEqual(strength, "Medium")
