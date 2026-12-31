@@ -53,6 +53,11 @@ class TestTaskManager(unittest.TestCase):
         with self.assertRaises(ValueError):
             manager.remove_task(999)
 
+    def test_only_pending_must_be_bool(self):
+        manager = TaskManager()
+        with self.assertRaises(ValueError):
+            manager.list_tasks(only_pending="yes")
+
     def test_bool_and_float_ids_do_not_match_first_task(self):
         manager = TaskManager()
         manager.add_task("Revise math")

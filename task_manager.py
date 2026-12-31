@@ -32,6 +32,8 @@ class TaskManager:
         return dict(task)
 
     def list_tasks(self, only_pending=False):
+        if not isinstance(only_pending, bool):
+            raise ValueError("only_pending must be True or False")
         tasks = self.tasks
         if only_pending:
             tasks = [task for task in tasks if not task["done"]]
