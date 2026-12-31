@@ -11,6 +11,10 @@ import string
 
 
 def generate_password(length=16):
+    if isinstance(length, bool) or not isinstance(length, int):
+        raise ValueError("Password length must be a whole number.")
+    if length > 128:
+        raise ValueError("Password should be at most 128 characters long.")
     if length < 8:
         raise ValueError("Password should be at least 8 characters long.")
 
