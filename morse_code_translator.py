@@ -41,6 +41,8 @@ def morse_to_text(morse):
         raise ValueError("Morse code cannot be empty.")
     words = []
     for word in morse.strip().split("/"):
+        if not word.split():
+            raise ValueError("Morse code cannot have an empty word.")
         letters = []
         for code in word.split():
             if code not in REVERSE_MORSE:

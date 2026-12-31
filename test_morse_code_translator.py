@@ -21,6 +21,11 @@ class TextToMorseTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             morse_to_text('... ..--..-- ...')
 
+    def test_decode_empty_word(self):
+        for bad in ('... // ...', '/ ...', '... /'):
+            with self.assertRaises(ValueError):
+                morse_to_text(bad)
+
     def test_empty_text(self):
         with self.assertRaises(ValueError):
             text_to_morse("   ")
