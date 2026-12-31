@@ -2,6 +2,8 @@ import string
 
 
 def count_text(text):
+    if not isinstance(text, str):
+        raise ValueError("Text must be a string.")
     words = text.split()
     clean_words = [word.strip(string.punctuation) for word in words]
     clean_words = [word for word in clean_words if word]

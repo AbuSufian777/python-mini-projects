@@ -18,6 +18,10 @@ class CountTextTest(unittest.TestCase):
         result = count_text('hello !!! world ...')
         self.assertEqual(result['words'], 2)
 
+    def test_non_text_input(self):
+        with self.assertRaises(ValueError):
+            count_text(None)
+
     def test_empty_text(self):
         result = count_text("")
         self.assertEqual(result["words"], 0)
