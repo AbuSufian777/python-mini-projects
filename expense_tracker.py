@@ -6,6 +6,7 @@ they are still there the next time you run it.
 """
 
 import json
+import math
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -17,10 +18,30 @@ def load_expenses():
     if not DATA_FILE.exists():
         return []
     try:
-        return json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        expenses = json.loads(DATA_FILE.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         print("Warning: expenses.json is corrupted, starting fresh.")
         return []
+    if not isinstance(expenses, list):
+        print("Warning: expenses.json is corrupted, starting fresh.")
+        return []
+    clean = []
+    for expense in expenses:
+        if not isinstance(expense, dict):
+            continue
+        amount = expense.get("amount")
+        if isinstance(amount, bool) or not isinstance(amount, (int, float)):
+            continue
+        if not math.isfinite(amount) or amount <= 0:
+            continue
+        if not isinstance(expense.get("category"), str):
+            continue
+        if not isinstance(expense.get("date"), str):
+            continue
+        if not isinstance(expense.get("note"), str):
+            expense = dict(expense, note="")
+        clean.append(expense)
+    return clean
 
 
 def save_expenses(expenses):
@@ -35,7 +56,7 @@ def add_expense(expenses):
     except ValueError:
         print("Amount must be a number.")
         return
-    if not category or amount <= 0:
+    if not category or not math.isfinite(amount) or amount <= 0:
         print("Category cannot be empty and amount must be positive.")
         return
 
