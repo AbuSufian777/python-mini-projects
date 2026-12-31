@@ -8,6 +8,8 @@ def calculate(num1, operator, num2):
         raise ValueError("Numbers must be finite.")
     if not math.isfinite(num1) or not math.isfinite(num2):
         raise ValueError("Numbers must be finite.")
+    if isinstance(operator, str):
+        operator = operator.strip()
     if operator == "+":
         result = num1 + num2
     elif operator == "-":

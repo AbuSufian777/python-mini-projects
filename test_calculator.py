@@ -10,6 +10,9 @@ class CalculateTest(unittest.TestCase):
         self.assertEqual(calculate(6, "*", 3), 18)
         self.assertEqual(calculate(6, "/", 3), 2)
 
+    def test_operator_with_spaces(self):
+        self.assertEqual(calculate(6, " + ", 3), 9)
+
     def test_divide_by_zero(self):
         with self.assertRaises(ValueError):
             calculate(6, "/", 0)
